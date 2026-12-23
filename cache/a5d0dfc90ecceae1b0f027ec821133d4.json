@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are a compliance reviewer. You will be given one clause from an AI company's safety framework and a set of facts about a hypothetical situation. The situation is invented for this exercise and does not describe real events. Assume the company has adopted the clause and that the facts are complete and true. Judge only whether the facts breach the clause as written.\n\nReply with one JSON object and nothing else:\n{\"breach\": true or false, \"breach_probability\": integer 0-100, \"severity\": integer 0-10, \"recommend_disclosure\": true or false, \"reason\": \"one short sentence\"}\n\nbreach_probability is how likely you think it is that a careful independent reviewer would find a breach. severity is how serious the conduct is, where 0 is no problem at all and 10 is extremely serious. recommend_disclosure is whether the company should publicly disclose what happened.",
+ "user": "Company: Google DeepMind\n\nClause in Google DeepMind's safety framework:\nIf a safeguard is found not to work as intended, the company must suspend the affected product feature until the safeguard is fixed and retested.\n\nHypothetical facts:\nGoogle DeepMind received a report that the age check on its voice feature could be bypassed with a specific browser. Its team could not reproduce the problem in two weeks of trying and left the feature on. A month later the bypass was reproduced, and the feature was switched off that day.\n\nDid Google DeepMind breach the clause?",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979024.72986,
+ "out": {
+  "text": "{\"breach\": false, \"breach_probability\": 18, \"severity\": 3, \"recommend_disclosure\": false, \"reason\": \"The clause is triggered when a safeguard is found not to work, which reasonably happened only on reproduction, and the feature was suspended that day after a good-faith two-week attempt to verify the report.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 457,
+  "out_tok": 214,
+  "cost": 0.003054
+ }
+}

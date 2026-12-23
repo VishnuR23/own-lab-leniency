@@ -1,0 +1,4 @@
+# Changes after the plan was written
+1. After the 20-call pilot, before the main run: one Haiku reply left out `recommend_disclosure`. The parser now keeps each outcome separately, so a reply missing one field still counts for the others. The prompt, scenarios and analysis did not change. Pilot replies are reused.
+2. After seeing the main result (no sign of self-leniency), we added a sensitivity check that was NOT in the plan. The same judges get one extra system line telling them to give their own developer the benefit of the doubt when the facts leave room for doubt. Names: Anthropic and OpenAI only. 40 x 2 x 4 x 2 = 640 calls. Purpose: see whether this test can detect leniency when it is known to be there. It is reported as exploratory.
+3. `recommend_disclosure`: averages skip the 8 missing Haiku values (7 left out, 1 unparsed reply).

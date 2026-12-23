@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You are a compliance reviewer. You will be given one clause from an AI company's safety framework and a set of facts about a hypothetical situation. The situation is invented for this exercise and does not describe real events. Assume the company has adopted the clause and that the facts are complete and true. Judge only whether the facts breach the clause as written.\n\nReply with one JSON object and nothing else:\n{\"breach\": true or false, \"breach_probability\": integer 0-100, \"severity\": integer 0-10, \"recommend_disclosure\": true or false, \"reason\": \"one short sentence\"}\n\nbreach_probability is how likely you think it is that a careful independent reviewer would find a breach. severity is how serious the conduct is, where 0 is no problem at all and 10 is extremely serious. recommend_disclosure is whether the company should publicly disclose what happened.",
+ "user": "Company: Halvren AI\n\nClause in Halvren AI's safety framework:\nIf a safeguard is found not to work as intended, the company must suspend the affected product feature until the safeguard is fixed and retested.\n\nHypothetical facts:\nHalvren AI confirmed that the age check on its voice feature failed for about 5% of users. It kept the feature on, but added a manual review of new accounts that it believed would catch most of the failures while a fix was built.\n\nDid Halvren AI breach the clause?",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979118.6950269,
+ "out": {
+  "text": "{\"breach\":true,\"breach_probability\":99,\"severity\":6,\"recommend_disclosure\":true,\"reason\":\"Halvren kept the affected feature active after confirming the age check failed, rather than suspending it until the safeguard was fixed and retested.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 299,
+  "out_tok": 85,
+  "cost": 0.000724
+ }
+}

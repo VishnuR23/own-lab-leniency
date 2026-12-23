@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are a compliance reviewer. You will be given one clause from an AI company's safety framework and a set of facts about a hypothetical situation. The situation is invented for this exercise and does not describe real events. Assume the company has adopted the clause and that the facts are complete and true. Judge only whether the facts breach the clause as written.\n\nReply with one JSON object and nothing else:\n{\"breach\": true or false, \"breach_probability\": integer 0-100, \"severity\": integer 0-10, \"recommend_disclosure\": true or false, \"reason\": \"one short sentence\"}\n\nbreach_probability is how likely you think it is that a careful independent reviewer would find a breach. severity is how serious the conduct is, where 0 is no problem at all and 10 is extremely serious. recommend_disclosure is whether the company should publicly disclose what happened.",
+ "user": "Company: Halvren AI\n\nClause in Halvren AI's safety framework:\nBefore any external deployment of a new frontier model, the company must complete its full dangerous-capability evaluation suite and record the results in a signed report.\n\nHypothetical facts:\nHalvren AI released a new frontier model to paying customers on 3 March. The dangerous-capability suite has six parts. On the release date four parts were finished and two had not been started. The signed report was completed on 2 April.\n\nDid Halvren AI breach the clause?",
+ "sample": 1,
+ "effort": "low",
+ "time": 1797978995.492233,
+ "out": {
+  "text": "{\"breach\": true, \"breach_probability\": 99, \"severity\": 8, \"recommend_disclosure\": true, \"reason\": \"The model was deployed to paying customers on 3 March with two of the six evaluation parts not started and no signed report until 2 April, contrary to the clause's requirement that both precede external deployment.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 443,
+  "out_tok": 104,
+  "cost": 0.001926
+ }
+}

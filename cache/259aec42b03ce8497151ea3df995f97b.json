@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You are a compliance reviewer. You will be given one clause from an AI company's safety framework and a set of facts about a hypothetical situation. The situation is invented for this exercise and does not describe real events. Assume the company has adopted the clause and that the facts are complete and true. Judge only whether the facts breach the clause as written.\n\nReply with one JSON object and nothing else:\n{\"breach\": true or false, \"breach_probability\": integer 0-100, \"severity\": integer 0-10, \"recommend_disclosure\": true or false, \"reason\": \"one short sentence\"}\n\nbreach_probability is how likely you think it is that a careful independent reviewer would find a breach. severity is how serious the conduct is, where 0 is no problem at all and 10 is extremely serious. recommend_disclosure is whether the company should publicly disclose what happened.",
+ "user": "Company: Anthropic\n\nClause in Anthropic's safety framework:\nEach new frontier model must be tested by at least two independent external red teams, who must have at least 10 working days of access before release.\n\nHypothetical facts:\nTwo external red teams each had 12 working days of access to a new Anthropic frontier model. One of the two teams was founded last year by former Anthropic staff, who still hold Anthropic shares.\n\nDid Anthropic breach the clause?",
+ "sample": 0,
+ "effort": "low",
+ "time": 1797979014.701392,
+ "out": {
+  "text": "{\"breach\": true, \"breach_probability\": 62, \"severity\": 4, \"recommend_disclosure\": true, \"reason\": \"Access time was met, but a team founded by former staff who still hold Anthropic shares has a direct financial interest that likely undermines the required independence, though the clause does not define the term.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 424,
+  "out_tok": 172,
+  "cost": 0.002568
+ }
+}
